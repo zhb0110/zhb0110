@@ -1,0 +1,42 @@
+name: Update GitHub profile stats
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update-profile-stats.yml
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: update-profile-stats
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_title=true&theme=transparent
+          path: profile/stats.svg
+          fail_on_error: 'true'
+
+      - name: Commit stats card
+        run: |
+          git add -- profile/stats.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update GitHub profile stats'
+          git pull --rebase origin main
+          git push origin HEAD:main
