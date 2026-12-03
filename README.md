@@ -4,5 +4,5 @@
 
 ## GitHub 活动统计
 
-![zhb0110 的 GitHub 活动统计](https://github-readme-stats.vercel.app/api?username=zhb0110&show_icons=true&hide_title=true&theme=transparent)
+![zhb0110 的 GitHub 活动统计](./profile/stats.svg)
 
